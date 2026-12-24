@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4fbfe">
+<meta name="theme-color" content="#e0efff">
 <meta name="description" content="Reelvolve explores how video agents improve their production programs through experiments. Watch the introduction to recursively self-evolving code-video agents.">
 <title>Reelvolve: Recursively Self-Evolving Code-Video Agents</title>
 <link rel="icon" type="image/png" sizes="32x32" href="media/monogram-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="media/monogram.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="media/monogram-180.png">
 <link rel="preload" href="media/Reelvolve.svg" as="image">
-<link rel="preload" href="media/prism-open.webp" as="image" media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="media/prism-open.webp" as="image" media="(min-width: 1081px) and (prefers-reduced-motion: no-preference)">
+<link rel="preload" href="media/prism-tall-open.webp" as="image" media="(max-width: 1080px) and (prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="style.css">
 <script src="signature.js" defer></script>
 <script src="site.js" defer></script>
@@ -46,8 +47,12 @@
 </header>
 <main>
  <section class="hero" id="overview" aria-labelledby="title">
-  <div class="universe" aria-hidden="true"><img src="media/prism.webp" alt="" fetchpriority="high"></div>
-  <div class="glow" aria-hidden="true"></div>
+  <div class="universe" aria-hidden="true">
+   <picture>
+    <source media="(max-width: 1080px)" srcset="media/prism-tall.webp">
+    <img src="media/prism.webp" alt="" fetchpriority="high">
+   </picture>
+  </div>
   <div class="centerpiece">
    <h1 id="title" aria-label="Reelvolve">
     <span class="wordmark"><img src="media/Reelvolve.svg" alt="Reelvolve" width="1731" height="378" fetchpriority="high"><canvas id="signature" aria-hidden="true"></canvas></span>

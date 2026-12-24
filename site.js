@@ -12,8 +12,8 @@
  const anchors=$$('a',nav);
  const chapters=anchors.map(a=>$(a.hash));
  const hero=$('.hero');
- // The glass is rendered with its own deceleration. The original still stays
- // underneath, so the poster, moving layers and resting image share one frame.
+ // The first and last frames are rendered from the same curved surface as
+ // the film. Match the active picture source and leave the still in place.
  function playArrival(){
    if(reduced.matches || scrollY>=hero.offsetHeight ||
       (location.hash && location.hash!=='#overview'))return;
@@ -23,8 +23,10 @@
    clip.playsInline=true;
    clip.disablePictureInPicture=true;
    clip.disableRemotePlayback=true;
-   clip.poster='media/prism-open.webp';
-   clip.src='media/prism-arrival.mp4';
+   const narrow=matchMedia($('source',background).media);
+   const path=narrow.matches?'media/prism-tall':'media/prism';
+   clip.poster=path+'-open.webp';
+   clip.src=path+'-arrival.mp4';
    const events=new AbortController();
    const {signal}=events;
    function release(){
@@ -57,6 +59,7 @@
    clip.addEventListener('error',settle,{signal});
    document.addEventListener('visibilitychange',settle,{signal});
    reduced.addEventListener('change',settle,{signal});
+   narrow.addEventListener('change',settle,{signal});
    background.append(clip);
    clip.play().catch(settle);
  }
