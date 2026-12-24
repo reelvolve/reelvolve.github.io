@@ -23,10 +23,12 @@
    clip.playsInline=true;
    clip.disablePictureInPicture=true;
    clip.disableRemotePlayback=true;
-   const narrow=matchMedia($('source',background).media);
+   const portrait=$('source',background);
+   if(!portrait)return;
+   const narrow=matchMedia(portrait.media);
    const path=narrow.matches?'media/prism-tall':'media/prism';
-   clip.poster=path+'-open.webp';
-   clip.src=path+'-arrival.mp4';
+   clip.poster=path+'-open.webp?v=7380474b0d4c';
+   clip.src=path+'-arrival.mp4?v=7380474b0d4c';
    const events=new AbortController();
    const {signal}=events;
    function release(){

@@ -116,7 +116,7 @@ h2{font-family:var(--serif);font-weight:450;letter-spacing:-.03em;line-height:1.
 }
 .soon::before{
  content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(var(--paper) 0%,#fafcfdc4 35%,#fafcfd30 100%),url(media/prism.webp) center bottom/100% 156% no-repeat;
+ background:linear-gradient(var(--paper) 0%,#fafcfdc4 35%,#fafcfd30 100%),url(media/prism.webp?v=7380474b0d4c) center bottom/100% 156% no-repeat;
 }
 .soon h2{
  font-size:clamp(1.25rem,2.27vw,2.35rem);letter-spacing:-.025em;line-height:1.27;
@@ -147,7 +147,7 @@ h2{font-family:var(--serif);font-weight:450;letter-spacing:-.03em;line-height:1.
  .authors{display:grid;grid-template-columns:repeat(4,max-content);gap:10px 26px}
  #bar .brand{width:109px}
  nav a,:lang(zh-Hans) nav a{padding-inline:12px}
- .soon::before{background-image:linear-gradient(var(--paper),#fafcfdc4 35%,#fafcfd30),url(media/prism-tall.webp)}
+ .soon::before{background-image:linear-gradient(var(--paper),#fafcfdc4 35%,#fafcfd30),url(media/prism-tall.webp?v=7380474b0d4c)}
  h1{width:min(59vw,75vh)}
 }
 @media(max-width:880px){
