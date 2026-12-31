@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+ <title id="title">Jazz trio staging and camera positions</title>
+ <desc id="desc">Overhead plan of the circular stage. The bass stays at twelve o’clock, the piano at eight. The saxophonist steps from four to six for a solo in the final shot.</desc>
+ <defs>
+  <style>
+   text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#172337;text-anchor:middle;font-size:23px}
+   .heading{font-size:32px;font-weight:650;letter-spacing:-.5px;fill:white;text-anchor:start}
+   .notice{font-size:20px;text-anchor:end;fill:#dce5f2}
+   .label{font-weight:650;font-size:25px}
+   .position{fill:#fff8ed;font-weight:600}
+   .shot{font-weight:700;font-size:24px}
+   .deck{font-size:21px}
+   .ray{fill-opacity:.15;stroke-dasharray:6 6;stroke-width:1.5;stroke-opacity:.3}
+   .number{font-weight:700;font-size:28px;fill:white}
+   .axis{font-weight:600;font-size:20px;fill:#43536b}
+  </style>
+  <g id="camera"><rect x="-37" y="-22" width="74" height="44" rx="9" stroke="white" stroke-width="3"/><circle r="10" fill="white"/></g>
+ </defs>
+ <rect width="1600" height="900" fill="#fdf2f8"/>
+ <rect x="19" y="14" width="1562" height="70" rx="14" fill="#0f172a"/>
+ <text class="heading" x="50" y="60">Jazz trio   ·   Four camera positions</text>
+ <text class="notice" x="1548" y="57">Staging guide only. Keep all labels and arrows out of the film.</text>
+ <g transform="translate(115 194)">
+  <circle r="42" stroke="#c2cddc" stroke-width="2" fill="white"/>
+  <path d="M0 28V-26M-27 0H27" stroke="#334155" stroke-width="2.2"/>
+  <path d="M0-31L-6-16H6Z" fill="#162234"/>
+  <g class="axis"><text class="axis" y="-53">N</text><text class="axis" x="-62" y="7">W</text><text class="axis" x="61" y="7">E</text><text class="axis" y="69">S</text></g>
+ </g>
+ <circle cx="800" cy="475" r="275" fill="#451a03" stroke="#f59e0b" stroke-width="6"/>
+ <circle cx="800" cy="475" r="245" fill="#78350f" stroke="#db8512" stroke-width="2" stroke-dasharray="8 6"/>
+ <g class="ray">
+  <path d="M800 815L688 537H912Z" fill="#16a34a" stroke="#16a34a"/>
+  <path d="M1340 475L1015 344V606Z" fill="#dc2626" stroke="#dc2626"/>
+  <path d="M260 475L585 344V606Z" fill="#2563eb" stroke="#2563eb"/>
+  <path d="M1340 190L1186 387L1092 225Z" fill="#9333ea" stroke="#9333ea"/>
+ </g>
+ <g stroke="#fff" stroke-width="3">
+  <circle cx="800" cy="295" r="36" fill="#dc2626"/>
+  <circle cx="965" cy="575" r="36" fill="#eab308"/>
+  <circle cx="635" cy="575" r="36" fill="#0d9488"/>
+ </g>
+ <text class="number" x="800" y="305">12</text>
+ <text class="number" x="965" y="585" style="fill:#382100">4</text>
+ <text class="number" x="635" y="585">8</text>
+ <text class="position" x="800" y="367">Bassist in red</text>
+ <text class="position" x="800" y="397" style="font-weight:400">Holds position</text>
+ <path d="M935 605L832 686" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-dasharray="15 9"/>
+ <path d="M820 695L831 671L844 687Z" fill="#facc15"/>
+ <g>
+  <rect x="580" y="120" width="440" height="59" rx="13" fill="#f7dee4"/>
+  <text x="800" y="158" class="label" style="fill:#883f4e">Back curtain   ·   12 o’clock</text>
+  <rect x="173" y="620" width="355" height="101" rx="14" fill="#f0fdfa" stroke="#189082" stroke-width="2"/>
+  <text class="label" x="350" y="652" style="fill:#115e59">Pianist in teal</text>
+  <text class="deck" x="350" y="682">White grand piano</text>
+  <text class="deck" x="350" y="708">Fixed at 8 o’clock</text>
+  <rect x="1072" y="620" width="355" height="101" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text class="label" x="1250" y="652" style="fill:#784700">Saxophonist in yellow</text>
+  <text class="deck" x="1250" y="682">Starts at 4 o’clock</text>
+  <text class="deck" x="1250" y="708">Steps to 6 for the solo in C4</text>
+ </g>
+ <use href="#camera" x="800" y="815" fill="#16a34a"/>
+ <use href="#camera" x="1340" y="475" fill="#dc2626"/>
+ <use href="#camera" x="260" y="475" fill="#2563eb"/>
+ <use href="#camera" x="1340" y="190" fill="#9333ea"/>
+ <g>
+  <text class="shot" x="260" y="310" style="fill:#2051aa">C3   ·   5–7.5 s</text>
+  <text class="deck" x="260" y="343">9 o’clock, facing east</text>
+  <text class="deck" x="260" y="384">Piano front right, bass mid-left</text>
+  <text class="deck" x="260" y="412">Sax in the background</text>
+  <text class="shot" x="1340" y="310" style="fill:#aa2734">C2   ·   2.5–5 s</text>
+  <text class="deck" x="1340" y="343">3 o’clock, facing west</text>
+  <text class="deck" x="1340" y="384">Sax front left, bass mid-right</text>
+  <text class="deck" x="1340" y="412">Piano in the background</text>
+  <text class="shot" x="1340" y="117" style="fill:#7132a9">C4   ·   7.5–10 s</text>
+  <text class="deck" x="1340" y="149">6 o’clock balcony, looking down 45°</text>
+  <text class="deck" x="1340" y="241">The saxophonist steps forward</text>
+  <text class="shot" x="734" y="822" style="text-anchor:end;fill:#12673b">C1   ·   0–2.5 s</text>
+  <text class="deck" x="865" y="822" style="text-anchor:start">6 o’clock, facing north</text>
+  <text x="800" y="872">Piano left, bass center, sax right</text>
+ </g>
+</svg>

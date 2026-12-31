@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1040" width="1440" height="1040">
+<title>Tide Maze, runner and camera paths</title>
+<defs>
+<pattern id="water" width="60" height="18" patternUnits="userSpaceOnUse"><path d="M0 8 q15 7 30 0 t30 0" stroke="#d9f5f4" fill="none" stroke-width="2"/></pattern>
+<marker id="red" markerWidth="4" markerHeight="4" refX="3.3" refY="2" orient="auto"><path fill="#d75222" d="M0 0L4 2L0 4Z"/></marker>
+<marker id="blue" markerWidth="4" markerHeight="4" refX="3.3" refY="2" orient="auto"><path fill="#105ed7" d="M0 0L4 2L0 4Z"/></marker>
+<style>
+text{font-family:'Helvetica Neue',Arial,sans-serif;fill:#172f32;font-size:22px;font-weight:500}.hedge{stroke:#37654d;stroke-width:29;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.road{fill:none;stroke:#fffdf7;stroke-width:94;stroke-linecap:round;stroke-linejoin:round}
+.run,.cam{fill:none;stroke:#d75222;stroke-width:7;stroke-linejoin:round;marker-mid:url(#red);marker-end:url(#red)}
+.cam{stroke:#105ed7;stroke-dasharray:14 10;marker-mid:url(#blue);marker-end:url(#blue)}
+.t{font-size:25px;font-weight:700}
+.micro{font-size:19px}
+</style>
+</defs>
+<rect width="1440" height="1040" fill="#faf9f4"/>
+<text x="44" y="51" style="font-size:32px;font-weight:700">Tide Maze   ·   Overhead plan</text>
+<text x="925" y="51">N ↑　　 15 s　·　One continuous shot　·　16:9</text>
+<g transform="translate(32 141)">
+<rect y="-66" width="890" height="902" rx="14" fill="#e4ebdc"/>
+<path d="M0 -66 H890 V8 Q788 26 698 8 T470 9 T221 14 T0 9Z" fill="#99d4dc"/>
+<rect y="-66" width="890" height="72" fill="url(#water)"/>
+<text x="345" y="-16">Mediterranean Sea</text><path d="M704 -17l5 -23h14l5 23Z" fill="white"/><path d="M703 -40l13 -13 13 13z" fill="#b94724"/><text x="739" y="-21" style="font-size:17px">White lighthouse</text>
+<path d="M0 20H890" stroke="#bfaa85" stroke-width="10"/>
+<g class="hedge">
+<path d="M18 813V44H590V108H388V163H548 M75 402V117H291V163H150V273H218 M276 227H338 M339 102H18 M99 806V630H18 M24 548H99V599 M76 450V331H149 M276 337H166V426 M286 273V295"/>
+<path d="M277 816H866V41H798V213H845 M313 762H605V632H500V705H416 M368 811V613H481 M281 692H315 M334 563H610V500H520 M521 443H614V339H864 M694 389V534H849 M662 586H826V760H663V650H753V705 M812 397H758V463 M498 315H555V270H674V213 M725 161V279H796 M727 107H788"/>
+<path d="M22 746H43 M237 812V749 M299 630V565 M688 45V97"/>
+</g>
+<rect x="638" y="28" width="164" height="100" rx="12" fill="#e0caa3" stroke="#957852" stroke-width="4"/>
+<path class="road" d="M140 789V723 C140 655 220 618 220 536 V360 A140 140 0 0 1 360 220 H600 A120 120 0 0 0 720 100V63"/>
+<path fill="#dfe7d8" d="M332 269H650V420H502V489H332Z"/>
+<circle cx="360" cy="360" r="91" fill="#fbf4df" stroke="#baab8f" stroke-width="8"/>
+<circle cx="360" cy="360" r="82" fill="#89cbd5"/>
+<circle cx="360" cy="360" r="82" fill="url(#water)"/>
+<text x="360" y="392" text-anchor="middle" style="font-weight:bold">Mirror pool</text>
+<rect x="46" y="454" width="423" height="53" rx="4" fill="#e2c9a7" stroke="#a78b66" stroke-width="3"/>
+<path stroke="#af735b" d="M46 463H469M46 498H469" stroke-width="3"/>
+<path d="M166 454H274V507H166Z" fill="#fffaf0" stroke="#b8864d" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M153 455V505 M287 455V505" stroke="#ac4970" stroke-width="19"/>
+<text x="316" y="490">Stone bridge</text>
+
+<path class="run" d="M152 720 C152 651 232 620 232 528 L232 415 L232 352 Q232 230 357 230 L533 230 L600 230 A130 130 0 0 0 730 100 L730 45"/>
+<path class="cam" d="M127 800 L127 717 C127 641 208 612 208 526 L208 406 Q204 270 312 303 Q367 326 427 341 Q460 352 532 353 Q633 353 668 267 Q698 201 683 166 Q674 143 652 159 Q629 179 616 277"/>
+<g text-anchor="middle">
+<rect x="612" y="35" width="95" height="37" fill="#fffbef" rx="6"/>
+<text x="659" y="61" class="micro">Terrace</text>
+<text x="493" y="205" fill="#203833">Eastbound →</text>
+<text x="527" y="305" style="fill:#0646a1;font-weight:650;font-size:18px">↑ Face north</text>
+<text x="203" y="735" style="fill:#9a361b">Start</text>
+<rect x="148" y="786" width="95" height="36" rx="8" fill="#fffdf7"/>
+<text x="195" y="811" style="fill:#0954bc;font-weight:700;font-size:20px">Camera</text>
+<rect x="93" y="414" width="72" height="33" rx="6" fill="#fffaf3"/>
+<text x="129" y="438" style="fill:#902050;font-size:20px">Arch</text>
+<rect x="664" y="338" width="135" height="34" fill="#faf9f4" rx="8"/>
+<text x="731" y="362" style="fill:#104d9a;font-size:18px">Rise north ↑</text>
+</g>
+</g>
+<g transform="translate(970 110)">
+<text class="t" y="3">Subject and camera paths</text>
+<path class="run" d="M2 58H88"/><text x="106" y="66" style="font-size:21px">Runner and Australian shepherd</text>
+<path class="cam" d="M2 110H88"/><text x="106" y="118">Camera in the 3D proxy</text>
+<path d="M0 162H419M0 362H419M0 569H419M0 771H419" fill="none" stroke="#bec7bf" stroke-width="2"/>
+<text class="t" y="219">01   Dive under the bridge</text>
+<text y="262">0–4.6 s     South to north</text>
+<text y="302">Dive along the S-bend from above.</text>
+<text y="335">Pass under the stone arch.</text>
+<text class="t" y="424">02   Track across the water</text>
+<text y="467">4.6–10.5 s     Track east</text>
+<text y="507">Both run clockwise along the bank.</text>
+<text y="540">Skim the inside bend for a side view.</text>
+<text class="t" y="625">03   Rise to reveal the coast</text>
+<text y="668">10.5–15 s     Exit to the north</text>
+<text y="708" style="font-size:21px">Swing behind and rise above the hedges.</text>
+<text y="741" style="font-size:21px">Reveal the terrace, lighthouse and sea.</text>
+<text y="829" class="micro">Use this plan for timing and layout only.</text>
+<text y="863" class="micro">Keep text, lines and arrows out of the film.</text>
+</g></svg>

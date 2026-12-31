@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e0efff">
+<title>Reelvolve: Recursively Self-Evolving Code-Video Agents</title>
+<link rel="icon" type="image/png" sizes="32x32" href="media/monogram-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="media/monogram.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="media/monogram-180.png">
+<script src="appearance.js?v=937ee3bf8ba3"></script>
+<link rel="stylesheet" href="style.css?v=50931e948841">
+<script src="app.js?v=0ed4dea3e275" defer></script>
+<link rel="stylesheet" href="insights/reader.css?v=c800e4094364">
+<script defer src="insights/reader.js?v=3117c31ee6e5"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ev-symbol-scene" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+ <symbol id="ev-symbol-video" viewBox="0 0 24 24"><rect x="2.25" y="4" width="19.5" height="16" rx="3"/><path d="M2.25 9h19.5M8 4 5 9m9-5-3 5m9-5-3 5"/><path d="m10.5 11.5 5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+<defs>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M5.5 4.35q0-2.8 2.6-1.34l13.1 7.63q2.3 1.36 0 2.72L8.1 21q-2.6 1.5-2.6-1.35Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M13 2v5.5h5.6M8.5 12h7m-7 4h5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 9h18M3 15h18"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-github" viewBox="0 0 256 250"><path d="M128.00106,0 C57.3172926,0 0,57.3066942 0,128.00106 C0,184.555281 36.6761997,232.535542 87.534937,249.460899 C93.9320223,250.645779 96.280588,246.684165 96.280588,243.303333 C96.280588,240.251045 96.1618878,230.167899 96.106777,219.472176 C60.4967585,227.215235 52.9826207,204.369712 52.9826207,204.369712 C47.1599584,189.574598 38.770408,185.640538 38.770408,185.640538 C27.1568785,177.696113 39.6458206,177.859325 39.6458206,177.859325 C52.4993419,178.762293 59.267365,191.04987 59.267365,191.04987 C70.6837675,210.618423 89.2115753,204.961093 96.5158685,201.690482 C97.6647155,193.417512 100.981959,187.77078 104.642583,184.574357 C76.211799,181.33766 46.324819,170.362144 46.324819,121.315702 C46.324819,107.340889 51.3250588,95.9223682 59.5132437,86.9583937 C58.1842268,83.7344152 53.8029229,70.715562 60.7532354,53.0843636 C60.7532354,53.0843636 71.5019501,49.6441813 95.9626412,66.2049595 C106.172967,63.368876 117.123047,61.9465949 128.00106,61.8978432 C138.879073,61.9465949 149.837632,63.368876 160.067033,66.2049595 C184.49805,49.6441813 195.231926,53.0843636 195.231926,53.0843636 C202.199197,70.715562 197.815773,83.7344152 196.486756,86.9583937 C204.694018,95.9223682 209.660343,107.340889 209.660343,121.315702 C209.660343,170.478725 179.716133,181.303747 151.213281,184.472614 C155.80443,188.444828 159.895342,196.234518 159.895342,208.176593 C159.895342,225.303317 159.746968,239.087361 159.746968,243.303333 C159.746968,246.709601 162.05102,250.70089 168.53925,249.443941 C219.370432,232.499507 256,184.536204 256,128.00106 C256,57.3066942 198.691187,0 128.00106,0 Z M47.9405593,182.340212 C47.6586465,182.976105 46.6581745,183.166873 45.7467277,182.730227 C44.8183235,182.312656 44.2968914,181.445722 44.5978808,180.80771 C44.8734344,180.152739 45.876026,179.97045 46.8023103,180.409216 C47.7328342,180.826786 48.2627451,181.702199 47.9405593,182.340212 Z M54.2367892,187.958254 C53.6263318,188.524199 52.4329723,188.261363 51.6232682,187.366874 C50.7860088,186.474504 50.6291553,185.281144 51.2480912,184.70672 C51.8776254,184.140775 53.0349512,184.405731 53.8743302,185.298101 C54.7115892,186.201069 54.8748019,187.38595 54.2367892,187.958254 Z M58.5562413,195.146347 C57.7719732,195.691096 56.4895886,195.180261 55.6968417,194.042013 C54.9125733,192.903764 54.9125733,191.538713 55.713799,190.991845 C56.5086651,190.444977 57.7719732,190.936735 58.5753181,192.066505 C59.3574669,193.22383 59.3574669,194.58888 58.5562413,195.146347 Z M65.8613592,203.471174 C65.1597571,204.244846 63.6654083,204.03712 62.5716717,202.981538 C61.4524999,201.94927 61.1409122,200.484596 61.8446341,199.710926 C62.5547146,198.935137 64.0575422,199.15346 65.1597571,200.200564 C66.2704506,201.230712 66.6095936,202.705984 65.8613592,203.471174 Z M75.3025151,206.281542 C74.9930474,207.284134 73.553809,207.739857 72.1039724,207.313809 C70.6562556,206.875043 69.7087748,205.700761 70.0012857,204.687571 C70.302275,203.678621 71.7478721,203.20382 73.2083069,203.659543 C74.6539041,204.09619 75.6035048,205.261994 75.3025151,206.281542 Z M86.046947,207.473627 C86.0829806,208.529209 84.8535871,209.404622 83.3316829,209.4237 C81.8013,209.457614 80.563428,208.603398 80.5464708,207.564772 C80.5464708,206.498591 81.7483088,205.631657 83.2786917,205.606221 C84.8005962,205.576546 86.046947,206.424403 86.046947,207.473627 Z M96.6021471,207.069023 C96.7844366,208.099171 95.7267341,209.156872 94.215428,209.438785 C92.7295577,209.710099 91.3539086,209.074206 91.1652603,208.052538 C90.9808515,206.996955 92.0576306,205.939253 93.5413813,205.66582 C95.054807,205.402984 96.4092596,206.021919 96.6021471,207.069023 Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.3" y="3" width="5" height="18" rx="1.4" fill="currentColor" stroke="none"/><rect x="13.7" y="3" width="5" height="18" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4.8v15.6L7 15H3Z" fill="currentColor" stroke-linejoin="round"/><path d="M16 8.6a5 5 0 0 1 0 6.8M18.9 5.7a9 9 0 0 1 0 12.6"/></symbol>
+ <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4.8v15.6L7 15H3Z" fill="currentColor"/><path d="m16 9.6 5 5m0-5-5 5"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.8 4H4v4.8m11.2-4.8H20v4.8M4 15.2V20h4.8M20 15.2V20h-4.8"/></symbol>
+ <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></symbol>
+ <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 10a8.1 8.1 0 1 1 2 7.6M4 4v6h6"/></symbol>
+</defs></svg>
+<header id="bar">
+ <a href="#overview" class="brand" aria-label="Reelvolve" inert></a>
+ <nav class="glass" aria-label="Main" id="nav">
+  <span class="lens" aria-hidden="true"></span>
+  <a href="#overview" data-cn="概览" aria-current="location">Overview</a>
+  <a href="#intro" data-cn="介绍">Intro</a>
+  <a href="#films" data-cn="作品">Films</a>
+  <a href="#comparison" data-cn="对比">Compare</a>
+  <a href="#evolution" data-cn="进化">Evolution</a>
+  <a href="#benchmark" data-cn="基准">Benchmark</a>
+  <a href="#insights" data-cn="洞见">Insights</a>
+ </nav>
+ <div class="bar-right">
+  <button id="language"><svg><use href="#i-globe"/></svg><span lang="zh-Hans">中文</span></button>
+  <button id="appearance" type="button" role="switch" aria-label="Night mode" aria-checked="false" title="Switch to night mode">
+   <svg class="phase-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M11.4 2.9a9.2 9.2 0 1 0 9.7 11.9 8.1 8.1 0 0 1-9.7-11.9Z" fill="currentColor" stroke-width="1.15"/>
+    <path d="M17.4 2.75c.6 2.92 1.14 3.48 4 4-2.86.55-3.4 1.11-4 4-.56-2.9-1.1-3.45-4-4 2.9-.52 3.44-1.08 4-4Z" fill="currentColor" stroke="none"/>
+   </svg>
+   <svg class="phase-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.9" fill="currentColor" stroke="none"/>
+    <path d="M12 1.7v2.4M12 19.9v2.4M1.7 12h2.4M19.9 12h2.4M4.72 4.72l1.7 1.7M17.58 17.58l1.7 1.7M19.28 4.72l-1.7 1.7M6.42 17.58l-1.7 1.7"/>
+   </svg>
+  </button>
+  <button class="round glass" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<main>
+ <section class="hero" id="overview" aria-labelledby="title">
+  <div class="universe" aria-hidden="true">
+   <picture data-art="light">
+    <source media="(max-width: 1080px)" srcset="media/prism-tall.webp">
+    <img loading="lazy" src="media/prism.webp" alt="" fetchpriority="high">
+   </picture>
+   <picture data-art="dark">
+    <source media="(max-width: 1080px)" srcset="media/night/prism-tall.webp">
+    <img loading="lazy" src="media/night/prism.webp" alt="" fetchpriority="high">
+   </picture>
+  </div>
+  <div class="centerpiece">
+   <h1 id="title" aria-label="Reelvolve">
+    <span class="wordmark"><img data-art="light" src="media/Reelvolve.svg" alt="Reelvolve" width="1731" height="378" fetchpriority="high"><img data-art="dark" src="media/night/Reelvolve.svg" alt="Reelvolve" width="1731" height="378" fetchpriority="high"><canvas id="signature" aria-hidden="true"></canvas></span>
+   </h1>
+   <p data-cn="递归自演化的代码视频智能体">Recursively Self-Evolving Code-Video Agents</p>
+   <div class="actions">
+    <a class="pill white" id="watch-intro" href="#player" aria-controls="intro-video"><svg><use href="#i-play"/></svg><span class="long-label" data-cn="观看方法短片">Watch introduction</span><span class="short-label" data-cn="短片">Intro</span></a>
+    <a class="pill glass" id="code" href="https://github.com/merrick-lei/reelvolve" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg><span data-cn="代码">Code</span></a>
+    <a class="pill glass" id="read-paper" href="https://arxiv.org/abs/2612.45391" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-file"/></svg><span data-cn="阅读论文">Read paper</span></a>
+   </div>
+  </div>
+  <div class="credit">
+   <div class="authors">
+    <span>Merrick Lei</span><span aria-describedby="leader-note">Yujia Zhang<sup aria-hidden="true">†</sup></span><span>Longbin Ji</span><span>Kaifei Wang</span>
+    <span>Xiaodi Li</span><span>Le Wang</span><span>Quande Liu</span><span>Xi Chen</span>
+   </div>
+   <span class="affiliation" data-cn="腾讯在线视频事业部">Online Video BU, Tencent</span>
+   <span id="leader-note" class="leader-note"><b aria-hidden="true">†</b><span data-cn="项目负责人">Project Leader</span></span>
+  </div>
+  <a href="#intro" class="dive" aria-label="Introduction"><svg><use href="#i-down"/></svg></a>
+ </section>
+
+ <section class="chapter" id="intro" data-mode="video" aria-labelledby="intro-heading">
+  <div class="wrap introduction">
+   <div class="intro-copy">
+    <h2 id="intro-heading" data-cn="代码视频智能体能否自我改进？">Can code-video agents improve themselves?</h2>
+   </div>
+   <div class="intro-tabs" role="tablist" aria-label="Introduction">
+    <span class="intro-lens" aria-hidden="true"></span>
+    <button type="button" role="tab" id="tab-video" aria-controls="player" aria-selected="true">
+     <svg aria-hidden="true"><use href="#i-play"/></svg><span data-cn="视频">Video</span>
+    </button>
+    <button type="button" role="tab" id="tab-abstract" aria-controls="abstract" aria-selected="false" tabindex="-1">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h14M5 20h9"/></svg><span data-cn="摘要">Abstract</span>
+    </button>
+   </div>
+   <div class="intro-panels">
+    <article id="abstract" class="abstract-page" role="tabpanel" aria-labelledby="tab-abstract" tabindex="0" inert>
+     <div class="abstract-body" lang="en">
+      <p>Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video’s crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model.</p>
+      <p>Thus, we propose <strong>Reelvolve</strong>, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience.</p>
+      <p>Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration.</p>
+      <p>We further introduce <span style="white-space:nowrap">CVRSI-Bench</span> to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by <strong>7.1%</strong> with MiniMax H3 and <strong>6.0%</strong> with Seedance 2.5.</p>
+     </div>
+     <div class="abstract-body" lang="zh-Hans">
+      <p>代码视频智能体使用三维程序编排场景，渲染出代理视频来引导视频基础模型。然而，代码与视频模型的协作仍面临遵循不足和过度遵循的双重挑战。生成的视频可能偏离代码规定的交互时序，却又忠实地复现代理视频的粗糙外观。因此，很难靠人工设计一套通用策略，统一决定哪些内容应由代码显式控制、控制到何种程度，以及如何将这些约束传递给视频模型。</p>
+      <p>为此，我们提出 <strong>Reelvolve</strong>，一种递归自演化的代码视频智能体框架。在这一框架中，代码既用于表达单个场景的创作意图，也用于开展视频生成的受控实验，并以可演化的程序形式描述跨任务共享的制作策略。由此，代码与视频模型之间的控制分工可以随经验积累而演化。</p>
+      <p>在层级化的程序演化空间中，智能体依据自主实验获得的证据选择修改粒度。它可以调整行为指令、开发可复用工具或重构工作流程，协同改进场景构建与视频生成条件的组织方式。通过程序与知识的双重继承，Reelvolve 能够保留经过验证的制作能力和探索中积累的经验。</p>
+      <p>我们还提出了 <span style="white-space:nowrap">CVRSI-Bench</span>，用于评估代码视频智能体的递归自改进能力。实验表明，Reelvolve 通过演化同时提升了时空控制能力和视频质量。使用 MiniMax H3 和 Seedance 2.5 时，其综合得分较初始智能体分别提升了 <strong>7.1%</strong> 和 <strong>6.0%</strong>。</p>
+     </div>
+    </article>
+    <figure class="method-film" id="player" role="tabpanel" aria-labelledby="tab-video">
+    <div class="picture">
+     <video id="intro-video" controls playsinline preload="none" width="1920" height="1440"
+            src="media/method.mp4?v=4e5f7ed6d423" data-poster="media/method.jpg" aria-label="Reelvolve introduction">
+      <a href="media/method.mp4?v=4e5f7ed6d423" data-cn="观看方法短片">Watch introduction</a>
+     </video>
+     <button type="button" class="start" hidden aria-label="Play introduction" aria-controls="intro-video">
+      <span class="round glass"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+     </button>
+    </div>
+    <div class="transport" role="group" aria-label="Playback controls" hidden>
+     <button type="button" id="play" aria-controls="intro-video" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+     <span id="elapsed">0:00</span>
+     <input id="timeline" type="range" aria-label="Playback position" min="0" max="53" value="0" step="0.01">
+     <span id="duration">0:53</span>
+     <button type="button" id="sound" aria-label="Mute"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+     <input id="level" type="range" aria-label="Volume" min="0" max="1" step="0.05" value="1">
+     <button type="button" id="expand" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <p class="load-error" hidden><a href="media/method.mp4?v=4e5f7ed6d423" data-cn="打开原始视频">Open the original video</a></p>
+    </figure>
+   </div>
+  </div>
+ </section>
+ <section class="chapter" id="films" data-lazy aria-labelledby="films-heading">
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-labelledby="films-heading">
+   <h2 id="films-heading" data-cn="精选作品">Selected films</h2>
+   <div class="gallery-deck">
+    <template id="film-ref">
+     <button type="button" class="ref-open">
+      <img loading="lazy" decoding="async" alt="" draggable="false">
+      <svg aria-hidden="true"><use href="#i-expand"/></svg>
+     </button>
+    </template>
+    <template id="film-card">
+    <figure class="method-film gallery-card">
+     <div class="picture" data-view="film">
+      <video data-id="video" data-master controls playsinline loop preload="none"><a></a></video>
+      <video data-id="proxy" data-proxy muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+      <button type="button" class="start" hidden aria-controls="video">
+       <span class="round glass"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+      </button>
+      <div class="splitter" role="slider" tabindex="-1" aria-label="Proxy width" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+       <span class="round glass"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="m9 5-5 5 5 5m10-10 5 5-5 5"/></svg></span>
+      </div>
+
+      <section class="brief" data-id="brief" aria-label="Task" hidden>
+       <div class="brief-layout">
+        <div class="references"></div>
+        <div class="brief-text" tabindex="0">
+         <div class="brief-title">
+          <h3><span data-cn="题目">Task</span></h3>
+          <span></span>
+         </div>
+         <div class="brief-summary"></div>
+         <details>
+          <summary><span data-cn="任务详情">Task details</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p class="brief-full"></p>
+         </details>
+        </div>
+       </div>
+       <dialog class="ref-view" hidden>
+        <img alt="" draggable="false">
+        <button type="button" class="ref-close round glass" aria-label="Close image"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+       </dialog>
+      </section>
+     </div>
+     <div class="transport" role="group" aria-label="Playback controls" hidden>
+     <button type="button" data-id="play" aria-controls="video" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+     <span data-id="elapsed">0:00</span>
+     <input data-id="timeline" type="range" aria-label="Playback position" min="0" max="0" value="0" step="0.01">
+     <span data-id="duration">0:00</span>
+     <button type="button" data-id="sound" aria-label="Mute"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+     <input data-id="level" type="range" aria-label="Volume" min="0" max="1" step="0.05" value="1">
+     <button type="button" data-id="expand" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <p class="load-error" hidden><a data-cn="打开原始视频">Open the original video</a></p>
+     <figcaption class="film-info">
+      <div class="film-modes glass" role="group" aria-label="Viewing mode">
+       <span aria-hidden="true" class="mode-lens"></span>
+       <button type="button" data-view="film" aria-pressed="true" aria-label="Film"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.6" width="20" height="14.8" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke-linejoin="round" stroke-width="1.25"/></svg></button>
+       <button type="button" data-view="compare" aria-pressed="false" aria-label="Compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8.3 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3.3M15.7 5H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3.3"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2" stroke-width="1.4"/></svg></button>
+       <button type="button" data-view="proxy" aria-pressed="false" aria-label="3D proxy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9 21 7v10l-9 5.1L3 17V7L12 1.9ZM3.5 7.3 12 12l8.5-4.7M12 12v9.6"/></svg></button>
+       <button type="button" data-view="task" aria-pressed="false" aria-label="Task" aria-controls="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.75h7.2L19.5 8v11.25a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5m-10 4h7m-7 4h5"/></svg></button>
+      </div>
+      <button type="button" class="all-sound round glass" aria-label="Mute all videos" aria-pressed="true"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+     </figcaption>
+    </figure>
+    </template>
+    <button type="button" class="gallery-step previous" aria-label="Previous film"><span class="glass round"><svg aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></span></button>
+    <button type="button" class="gallery-step next" aria-label="Next film"><span class="glass round"><svg aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+   </div>
+   <div class="gallery-pages" role="group" aria-label="Choose film"></div>
+   <p class="gallery-status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+ </section>
+ <section id="comparison" class="chapter" aria-labelledby="cmp-title" data-scene="space">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+   <symbol id="cmp-skip" viewBox="0 0 24 24"><path d="M4 5.6q0-2.2 2-1L17 11q1.8 1 0 2L6 19.4q-2 1.1-2-1Z" stroke="none" fill="currentColor"/><path d="M19 5v14" stroke-width="2.8"/></symbol>
+   <symbol id="cmp-cube" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></symbol>
+  </svg>
+  <div class="cmp-stage">
+   <h2 id="cmp-title" data-cn="智能体进化后，有何不同？">What changes when agents evolve?</h2>
+   <div class="cmp-scene">
+    <div class="cmp-surface" aria-hidden="true"></div>
+    <div class="cmp-heading" aria-live="polite" aria-atomic="true">
+     <h3 id="cmp-focus">Orbital repair</h3>
+     <p id="cmp-cue"></p>
+    </div>
+    <div id="cmp-deck" role="group">
+     <div class="cmp-name"><span>Proxy-free</span></div>
+     <div class="cmp-name"><span>Initial (F<sub>0</sub>)</span></div>
+     <div class="cmp-name"><span>Evolved (F<sup>★</sup>)</span></div>
+     <div class="cmp-layer"><div class="cmp-proxy cmp-absent"><svg aria-hidden="true"><use href="#cmp-cube"/></svg><span></span></div></div>
+     <div class="cmp-layer"><div class="cmp-proxy"><canvas role="img"></canvas></div></div>
+     <div class="cmp-layer"><div class="cmp-proxy"><canvas role="img"></canvas></div></div>
+     <div class="cmp-film"><canvas role="img"></canvas></div>
+     <div class="cmp-film"><canvas role="img"></canvas></div>
+     <div class="cmp-film"><canvas role="img"></canvas></div>
+     <div class="cmp-note"><b></b><p class="cmp-reading"><span class="cmp-lamp" role="img"></span><span class="cmp-text"></span></p></div>
+     <div class="cmp-note"><b></b><p class="cmp-reading"><span class="cmp-lamp" role="img"></span><span class="cmp-text"></span></p></div>
+     <div class="cmp-note"><b></b><p class="cmp-reading"><span class="cmp-lamp" role="img"></span><span class="cmp-text"></span></p></div>
+    </div>
+   </div>
+  </div>
+  <div class="cmp-panel">
+   <div class="cmp-dock glass" role="group">
+    <div class="cmp-transport">
+     <button id="cmp-prev"><svg aria-hidden="true"><use href="#cmp-skip"/></svg></button>
+     <button id="cmp-play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+     <button id="cmp-next"><svg aria-hidden="true"><use href="#cmp-skip"/></svg></button>
+    </div>
+    <div class="cmp-scrub">
+     <span id="cmp-time">0:00.00</span>
+     <div id="cmp-timeline">
+      <div class="cmp-track" aria-hidden="true"></div>
+      <div class="cmp-thumb" aria-hidden="true"></div>
+      <input id="cmp-seek" type="range" min="0" max="358" step="1" value="0">
+      <div class="cmp-stops"></div>
+      <div id="cmp-tip" aria-hidden="true"></div>
+     </div>
+     <span id="cmp-end"></span>
+    </div>
+    <button id="cmp-rate">1×</button>
+    <div class="cmp-switches">
+     <button role="switch" aria-checked="true" id="cmp-guided"><span>Pause at checkpoints</span><i aria-hidden="true"></i></button>
+     <button role="switch" aria-checked="false" id="cmp-show"><span>Show proxies</span><i aria-hidden="true"></i></button>
+    </div>
+   </div>
+   <div class="cmp-shelf">
+    <div class="cmp-cases" role="group">
+     <span class="cmp-lens" aria-hidden="true"></span>
+     <button data-case="space" aria-pressed="true"><img src="comparison/media/space-cover.jpg" alt="" loading="lazy"><span>Orbit</span></button>
+     <button data-case="stage" aria-pressed="false"><img src="comparison/media/stage-cover.jpg" alt="" loading="lazy"><span>Puppets</span></button>
+     <button data-case="bridge" aria-pressed="false"><img src="comparison/media/bridge-cover.jpg" alt="" loading="lazy"><span>Trains</span></button>
+     <button data-case="dome" aria-pressed="false"><img src="comparison/media/dome-cover.jpg" alt="" loading="lazy"><span>Observatory</span></button>
+    </div>
+    <button id="cmp-prompt" aria-haspopup="dialog" aria-controls="cmp-brief"><svg aria-hidden="true"><use href="#i-file"/></svg><span>View prompt</span></button>
+   </div>
+   <p id="cmp-error" role="status" hidden></p>
+  </div>
+  <video id="cmp-media" muted playsinline preload="none" disablepictureinpicture hidden></video>
+  <dialog id="cmp-brief" aria-labelledby="cmp-brief-title" aria-describedby="cmp-models">
+   <div class="cmp-dialog-head">
+    <div class="cmp-brief-heading">
+     <h2 id="cmp-brief-title"></h2>
+     <p id="cmp-models"></p>
+    </div>
+    <button class="cmp-close" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+   </div>
+   <div class="cmp-doc">
+    <div id="cmp-refs"></div>
+    <article id="cmp-original"></article>
+   </div>
+  </dialog>
+  <dialog id="cmp-zoom" aria-label="Reference">
+   <button class="cmp-close" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+   <img alt="">
+  </dialog>
+ </section>
+ <section class="chapter" id="evolution" aria-labelledby="evo-question">
+  <h2 id="evo-question">
+   <span lang="en">How did <span class="ev-f">F<sub>0</sub></span> evolve into <span class="ev-f">F<sup>★</sup></span>?</span>
+   <span lang="zh-Hans"><span class="ev-f">F<sub>0</sub></span> 是如何进化为 <span class="ev-f">F<sup>★</sup></span> 的？</span>
+  </h2>
+  <p class="ev-intro">
+   <span lang="en">With MiniMax&nbsp;H3, five revisions in seven rounds raised the overall score by&nbsp;7.1% on the <span class="ev-set">CVRSI-Bench evaluation set</span>.</span>
+   <span lang="zh-Hans">七轮演化共采纳五次修订。使用 MiniMax&nbsp;H3 时，<span class="ev-set">CVRSI-Bench 评估集</span>上的综合得分提升了&nbsp;7.1%。</span>
+  </p>
+  <div class="ev-exhibit">
+   <div class="ev-duet">
+    <div class="ev-chart">
+     <div class="ev-key">
+      <span class="ev-line-key">Overall score</span>
+      <span class="ev-memory-key">Cumulative hypotheses</span>
+     </div>
+     <div class="ev-tree" role="group" aria-label="Evolution by round">
+      <svg class="ev-graphic" aria-hidden="true"></svg>
+      <div class="ev-nodes"></div>
+     </div>
+    </div>
+    <div class="ev-lineage">
+     <div class="ev-key">
+      <span class="ev-main-key">Program</span>
+      <span class="ev-branch-key">Knowledge</span>
+      <button type="button" class="glass" id="ev-fold" aria-expanded="true" aria-controls="ev-branches">
+       <span data-cn="探索方案">Experiments</span>
+       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+      </button>
+     </div>
+     <div class="ev-canopy" role="group" id="ev-branches">
+      <div class="ev-stage-guide" role="group"></div>
+      <svg class="ev-wood" aria-hidden="true"></svg>
+      <div class="ev-forks"></div>
+     </div>
+    </div>
+   </div>
+   <div class="ev-footer">
+    <div class="ev-transport glass">
+     <button id="ev-toggle" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+     <button id="ev-prev" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+     <div class="ev-current" aria-live="polite" aria-atomic="true">
+      <h3 id="ev-focus"></h3>
+      <p id="ev-caption"></p>
+     </div>
+     <button id="ev-next" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+    <button type="button" id="ev-expand" class="glass" aria-haspopup="dialog" aria-controls="ev-report">
+     <span data-cn="查看详情">View details</span>
+     <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 7.8v8.4m-4.2-4.2h8.4"/></svg>
+    </button>
+   </div>
+  </div>
+  <dialog id="ev-report" aria-labelledby="ev-record-title">
+   <header class="ev-report-bar">
+    <div class="ev-switch">
+     <button type="button" id="ev-back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+     <strong id="ev-round"></strong>
+     <button type="button" id="ev-forward"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+    <button type="button" id="ev-close" class="glass" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+   </header>
+   <div class="ev-paper" tabindex="0">
+    <h2 id="ev-record-title"></h2>
+    <p class="ev-decision"></p>
+    <details class="ev-tests"><summary></summary><div class="ev-trials"></div></details>
+    <div class="ev-columns">
+     <div class="ev-revisions"></div>
+     <div class="ev-evaluation"></div>
+    </div>
+   </div>
+  </dialog>
+ </section>
+ <section class="chapter" id="benchmark" aria-labelledby="bench-title">
+  <div class="bench-wrap">
+   <header class="bench-heading">
+    <h2 id="bench-title" lang="en">CVRSI-Bench</h2>
+    <p data-cn="122 道视频创作题涵盖 1,653 项时空控制要求，涉及运镜、事件时序和多主体交互。">The 122 video tasks specify 1,653 requirements for camera movement, event timing and interactions between subjects.</p>
+    <p data-cn="Reelvolve 在 92 道开发题上演化，所有方法在同一组 30 道评估题上进行比较。">We use 92 tasks to evolve the agent and compare all methods on the same 30-task evaluation set.</p>
+   </header>
+   <div class="bench-toolbar">
+    <h3 data-cn="评估结果">Results</h3>
+    <div class="bench-picker" role="tablist" aria-label="Video backbone">
+     <button id="bench-h3" type="button" role="tab" aria-selected="true" aria-controls="bench-report">MiniMax H3</button>
+     <button id="bench-sd" type="button" role="tab" aria-selected="false" aria-controls="bench-report" tabindex="-1">Seedance 2.5</button>
+    </div>
+    <button class="bench-help" type="button" aria-haspopup="dialog" aria-controls="bench-guide">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></svg>
+     <span data-cn="指标与成本">Metrics and cost</span>
+    </button>
+   </div>
+   <div class="bench-panel" id="bench-report" role="tabpanel" aria-labelledby="bench-h3">
+    <table class="bench-table">
+     <caption class="bench-sr"></caption>
+     <thead><tr>
+      <th scope="col" data-cn="方法">Method</th>
+      <th scope="col" class="bench-agent" data-cn="智能体模型">Agent LLM</th>
+      <th scope="col"><abbr>TC</abbr></th>
+      <th scope="col"><abbr>MF</abbr></th>
+      <th scope="col"><abbr>AR</abbr></th>
+      <th scope="col"><abbr>VQ</abbr></th>
+      <th scope="col" class="bench-overall" data-cn="综合得分">Overall</th>
+      <th scope="col" class="bench-cost" data-cn="语言模型调用费">LLM cost</th>
+      <th scope="col" class="bench-cost" data-cn="生成次数">Videos/task</th>
+     </tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+   <div class="bench-examples" role="group" aria-labelledby="bench-examples-title">
+    <h3 id="bench-examples-title" data-cn="题目示例">Example tasks</h3>
+    <div class="bench-list"></div>
+   </div>
+  </div>
+  <dialog class="bench-sheet" id="bench-guide" aria-labelledby="bench-guide-heading">
+   <header>
+    <h2 id="bench-guide-heading" data-cn="指标与成本">Metrics and cost</h2>
+    <button class="bench-close" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+   </header>
+   <div class="bench-scroll" tabindex="0">
+    <p data-cn="综合得分是以下四项指标的加权平均值，按百分制报告。每列最高分以粗体标出。">The overall score is a weighted average on a 100-point scale. Bold numbers mark the highest score in each column.</p>
+    <dl class="bench-metrics"></dl>
+    <h3 data-cn="每道题的平均推理用量">Inference per task</h3>
+    <p data-cn="语言模型调用费按公开 API 价格估算，以美元计。生成次数指平均每题生成的视频数。两项均不含离线演化与外部评估。">LLM cost estimates the cost of language model calls in US dollars at published API rates. Video counts are averages per task. Both exclude offline evolution and external evaluation.</p>
+    <table class="bench-costs">
+     <thead><tr><th scope="col"></th><th scope="col" data-cn="语言模型调用费">LLM cost</th><th scope="col" data-cn="生成次数">Videos/task</th></tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+  </dialog>
+  <dialog class="bench-sheet" id="bench-task" aria-labelledby="bench-task-name">
+   <header>
+    <div><h2 id="bench-task-name"></h2><p id="bench-spec"></p></div>
+    <button class="bench-close" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+   </header>
+   <div class="bench-scroll">
+    <div class="bench-refs">
+     <button class="bench-photo" aria-haspopup="dialog">
+      <img alt="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"/></svg>
+     </button>
+     <div class="bench-thumbs"></div>
+     <div class="bench-caption" aria-live="polite"></div>
+    </div>
+    <article class="bench-text" tabindex="0">
+     <h3 data-cn="核心评分要求">Core requirements</h3>
+     <ol></ol>
+     <details class="bench-prompt">
+      <summary><span data-cn="完整题干">Full prompt</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <div></div>
+     </details>
+    </article>
+   </div>
+  </dialog>
+  <dialog id="bench-lightbox">
+   <img alt="">
+   <button class="bench-close" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </dialog>
+ </section>
+<section id="insights" class="chapter" aria-labelledby="ix-title">
+ <div class="ix-head"><h2 id="ix-title"><span lang="en">Our insights on <span class="ix-phrase">code-video agent RSI</span></span><span lang="zh-Hans"><span class="ix-phrase">我们对代码视频智能体</span><span class="ix-phrase">递归自改进的思考</span></span></h2></div>
+ <div class="ix-pages"><article id="principle-1" aria-labelledby="ix-h1"><div class="ix-reading"><h3 id="ix-h1"><span lang="en"><span class="ix-num">(1) </span>Treat code-video agents as tightly coupled multi-component systems and favor cross-stage co-evolution over isolated optimization.</span><span lang="zh-Hans"><span class="ix-num">（1）</span><span class="ix-term">将代码视频智能体</span><span class="ix-term">视为</span><span class="ix-term">多部件</span><span class="ix-term">强耦合系统，</span><span class="ix-term">以跨阶段</span><span class="ix-term">协同演化</span><span class="ix-term">取代</span><span class="ix-term">孤立</span><span class="ix-term">单点优化</span></span></h3><div class="ix-prose"><p><span lang="en">A code-video agent is inherently a cascaded system spanning scene modeling, visual representation, conditioning organization, and video synthesis, with stages linked by implicit conventions for how information is conveyed. Upstream choices in proxy representation (such as whether to retain or strip color, or whether to render fine textures versus simplified geometric forms) directly reshape the visual inputs and ambiguities faced by the downstream video conditioning module.</span><span lang="zh-Hans">代码视频智能体本质上是由场景建模、视觉表达、条件组织与视频生成等多个部件组成的级联系统，各阶段之间共享一套隐式的信息传递约定。</span></p><p><span lang="en">Consequently, whenever upstream representations change, the downstream allocation of roles across the proxy video, reference images, and textual instructions must adjust in tandem; keeping an unadapted downstream policy can bring visual priors from the proxy into conflict with textual constraints and degrade the final video.</span><span lang="zh-Hans">上游对代理视频的表征方式（例如保留还是剥离色彩、呈现精细纹理还是抽象体块）会直接改变下游视频条件模块所面对的视觉输入与歧义结构；相应地，当上游表达发生变化时，下游对代理、参考图像与文本指令的职责分配也必须同步调整。若沿用未适配的下游策略，代理中的视觉先验便容易与文本约束产生冲突，反而削弱整体生成效果。</span></p><p><span lang="en">Evolving scene construction or video conditioning in isolation therefore oversimplifies the underlying problem: it misses improvements that require coordinated multi-stage changes and risks breaking cross-stage compatibility even when a single component appears to improve locally. The harness should treat coupled stages and their intermediate handoff conventions as a joint unit of revision and evaluation, enabling the system as a whole to converge toward a coherent collaborative strategy.</span><span lang="zh-Hans">因此，将场景构建或视频条件拆解出来单独演化，本质上是对问题结构的过度简化——它既无法触及需要多部件联动才能成立的改进，也容易在局部看似提升的同时破坏跨阶段兼容性。底座设计应将耦合阶段及其间的信息交接方式共同纳入演化与评估单元，使系统从整体上收敛到自洽的协作策略。</span></p></div></div><div class="ix-art"><figure class="ix-snow ix-opt" data-choice="0" aria-label="Snow rescue. The proxy sets the motion and timing. Reference images define the gondola and the skier." data-label="雪山救援。代理视频控制运动和时序，参考图指定缆车与滑雪者的外观。">
+ <div class="ix-inputs"><div><div class="ix-label"><span data-cn="代理视频">Proxy</span></div><div class="ix-still "><img src="insights/station-proxy.jpg" alt="" loading="lazy" decoding="async"><img src="insights/slope-proxy.jpg" alt="" loading="lazy" decoding="async"></div></div><div><div class="ix-label"><span data-cn="参考图">Reference</span></div><div class="ix-still "><img src="insights/station-reference.jpg" alt="" loading="lazy" decoding="async"><img src="insights/slope-reference.jpg" alt="" loading="lazy" decoding="async"></div></div></div><svg class="ix-connect" viewBox="0 0 504 50" preserveAspectRatio="none" aria-hidden="true"><g><path d="M108 0 C108 37 252 9 252 49"/><path d="M108 0 C108 37 252 9 252 49" transform="translate(504 0) scale(-1 1)"/></g><g class="ix-flow"><path d="M108 0 C108 37 252 9 252 49"/><path d="M108 0 C108 37 252 9 252 49" transform="translate(504 0) scale(-1 1)"/></g></svg>
+ <div class="ix-still ix-big"><img src="insights/station-output.jpg" alt="" loading="lazy" decoding="async"><img src="insights/slope-output.jpg" alt="" loading="lazy" decoding="async"></div>
+ <figcaption><span class="ix-label"><span data-cn="成片">Final video</span></span>
+ <div class="ix-switch" role="group" aria-label="Snow rescue frame" data-label="雪山救援时刻"><i aria-hidden="true"></i><button type="button" aria-pressed="true"><span data-cn="3 秒">3 s</span></button><button type="button" aria-pressed="false"><span data-cn="9 秒">9 s</span></button></div></figcaption></figure></div></article>
+<article id="principle-2" aria-labelledby="ix-h2"><div class="ix-reading"><h3 id="ix-h2"><span lang="en"><span class="ix-num">(2) </span>Construct a multi-level program evolution space across granularities rather than limiting updates to instruction modifications.</span><span lang="zh-Hans"><span class="ix-num">（2）</span><span class="ix-term">构建</span><span class="ix-term">跨粒度的</span><span class="ix-term">多层级</span><span class="ix-term">程序演化空间，</span><span class="ix-term">而非</span><span class="ix-term">停留在</span><span class="ix-term">指令层微调</span></span></h3><div class="ix-prose"><p><span lang="en">Core obstacles in code-video generation, including excessive transfer of proxy appearance to the final video, key events obscured under complex camera movements, and physical artifacts during brief interactions, are rooted in low-level mechanisms such as rendering representations, geometric computation, and temporal sampling, and cannot be fundamentally resolved by rewriting natural-language behavioral instructions alone.</span><span lang="zh-Hans">代码视频生成所面临的核心障碍，包括代理外观向成片的过度迁移、复杂镜头下的关键事件不可见以及瞬时交互中的物理失真，根植于渲染表征、几何计算与时序采样等深层机制，仅靠改写自然语言行为指令难以从根本上解决。</span></p><p><span lang="en">On the one hand, pixel-level visual conditioning priors often override textual prohibitions, making prompts alone insufficient to suppress crude appearance inherited from the proxy video. On the other hand, occlusion and contact defects in long-horizon, multi-subject scenes are difficult to prevent reliably through high-level instructional reminders.</span><span lang="zh-Hans">一方面，像素级的视觉条件先验往往强于文本禁令，单靠提示词很难压制代理视频自带的粗糙外观；另一方面，长时序与多主体场景中的遮挡或接触缺陷，单靠泛化性的写作提醒也难以稳定规避。</span></p><p><span lang="en">Accordingly, the harness should freeze only a minimal external contract covering the task interface, video model protocol, and resource budget, while natively supporting evolution across multiple levels of abstraction: <em>behavioral instructions</em>, <em>reusable tools and code libraries</em>, and <em>intra-stage multi-session workflows</em>.</span><span lang="zh-Hans">因此，底座应只冻结最小化的外部任务接口、生成模型协议与资源上限，在系统架构上原生保留多层级演化的能力，涵盖<strong>行为指令</strong>、<strong>可复用工具与代码库</strong>以及<strong>阶段内多会话工作流</strong>。</span></p><p><span lang="en">From a harness engineering perspective, this also shifts the role of the human designer: rather than hardcoding a single universal production pipeline in advance, the designer establishes clear, safe external contracts and leaves the agent to decide at which level of abstraction to intervene for a given problem.</span><span lang="zh-Hans">从底座工程的角度看，这也意味着人类设计者的角色需要发生转变：不再试图替系统预先写死一套放之四海而皆准的制作流程，而是通过划定清晰且安全的外部契约，尽可能把“针对当前问题应当在哪一层抽象介入”的决策权交还给智能体本身。</span></p></div></div><div class="ix-art"><figure class="ix-levels" aria-label="Three levels of the rendering strategy in round one" data-label="第一轮渲染策略的三个层次"><svg class="ix-stack" viewBox="0 0 560 470" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="ix-edge" x1="0" y1="0.5" x2="1" y2="0.5"><stop stop-color="#d5f9ff"/><stop offset=".05" stop-color="#669ada"/><stop offset=".44" stop-color="#569bdf"/><stop offset=".49" stop-color="#d7f5ff"/><stop offset=".5" stop-color="#fcffff"/><stop offset=".54" stop-color="#85d2fa"/><stop offset=".91" stop-color="#4491cf"/><stop offset=".97" stop-color="#9fe9ff"/><stop offset="1" stop-color="#fbffff"/></linearGradient>
+ <linearGradient id="ix-sheen" x1="0" y1="0" x2=".91" y2="1"><stop stop-color="#ffffff" stop-opacity=".89"/><stop offset=".48" stop-color="#f1fbff" stop-opacity=".16"/><stop offset=".51" stop-color="#f1fcff" stop-opacity=".02"/><stop offset="1" stop-color="#daf5ff" stop-opacity=".64"/></linearGradient>
+ <linearGradient id="ix-mark" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#083f7c"/><stop offset="1" stop-color="#2398c9"/></linearGradient>
+ <filter id="ix-soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="11"/></filter>
+ <path id="ix-sheet" d="M-120 -11 -17 -68Q0 -78 17 -68L120 -11Q139 0 120 11L17 68Q0 78 -17 68L-120 11Q-139 0 -120 -11Z"/>
+ <path id="ix-thick" d="M-129.5 0Q-129.5 6 -120 11L-17 68Q0 78 17 68L120 11Q129.5 6 129.5 0v11q0 6-9.5 11L17 79Q0 89 -17 79l-103-57q-9.5-5-9.5-11Z"/>
+<linearGradient id="ix-ice0" x1=".07" y1=".31" x2=".93" y2=".63"><stop stop-color="#ecfdff"/><stop offset=".58" stop-color="#94cfff"/><stop offset="1" stop-color="#daeffe"/></linearGradient>
+<linearGradient id="ix-ice1" x1=".07" y1=".31" x2=".93" y2=".63"><stop stop-color="#c8e7ff"/><stop offset=".58" stop-color="#80cfea"/><stop offset="1" stop-color="#79b6ee"/></linearGradient>
+<linearGradient id="ix-ice2" x1=".07" y1=".31" x2=".93" y2=".63"><stop stop-color="#b4dbff"/><stop offset=".58" stop-color="#679ee6"/><stop offset="1" stop-color="#5595d3"/></linearGradient>
+</defs><g stroke="currentColor" stroke-opacity=".38" stroke-dasharray="3 6"><path d="M28 93v288M254 93v288M141 154v238"/></g>
+<g class="ix-pane" transform="translate(141 371)">
+ <path stroke="currentColor" opacity=".5" d="M125 0h35" stroke-width="1.3"/><circle cx="160" r="3" fill="currentColor" stroke="none"/>
+ <g class="ix-lift"><use href="#ix-sheet" y="23" transform="scale(.9 1)" filter="url(#ix-soft)" fill="#1468ad" opacity=".28" stroke="none"/>
+ <use href="#ix-thick" fill="url(#ix-edge)" stroke="#4887b2" stroke-width=".8"/>
+ <use href="#ix-sheet" fill="url(#ix-ice2)" fill-opacity=".94" stroke="#4887b2" stroke-width=".8"/>
+ <use href="#ix-sheet" fill="url(#ix-sheen)" stroke="white" stroke-opacity=".9" transform="scale(.987 .978)"/>
+ <use href="#ix-sheet" fill="none" stroke="#f7fdff" stroke-width="1.2" stroke-opacity=".65" transform="scale(.883 .838)"/>
+ <g transform="matrix(.93 .52 -.93 .52 0 0)" stroke="#11477f" stroke-width="4" fill="none">
+<path d="M-29 0h15M14 0h15M0-15V-32H36M0 15V32H36"/><circle cx="-38" r="9" fill="#f6ffff"/><path d="M-14 0 0-14 14 0 0 14Z" fill="#86deff"/><circle cx="42" cy="-32" r="7" fill="#ecfcff"/><circle cx="39" r="9" fill="#ecfcff"/><circle cx="42" cy="32" r="7" fill="#ecfcff"/></g></g></g>
+<g class="ix-pane" transform="translate(141 231)">
+ <path stroke="currentColor" opacity=".5" d="M125 0h35" stroke-width="1.3"/><circle cx="160" r="3" fill="currentColor" stroke="none"/>
+ <g class="ix-lift"><use href="#ix-sheet" y="23" transform="scale(.9 1)" filter="url(#ix-soft)" fill="#1468ad" opacity=".28" stroke="none"/>
+ <use href="#ix-thick" fill="url(#ix-edge)" stroke="#4887b2" stroke-width=".8"/>
+ <use href="#ix-sheet" fill="url(#ix-ice1)" fill-opacity=".94" stroke="#4887b2" stroke-width=".8"/>
+ <use href="#ix-sheet" fill="url(#ix-sheen)" stroke="white" stroke-opacity=".9" transform="scale(.987 .978)"/>
+ <use href="#ix-sheet" fill="none" stroke="#f7fdff" stroke-width="1.2" stroke-opacity=".65" transform="scale(.883 .838)"/>
+ <g transform="translate(0 -3)" stroke="#195995" stroke-linejoin="round" stroke-width="2.5"><path d="m0-40 45 24-45 24-45-24Z" fill="#f2fdff"/><path d="M-45-16 0 8v37l-45-24Z" fill="#81c6fa"/><path d="M45-16 0 8v37l45-24Z" fill="#4497db"/><path d="m-22.5-28 45 24v19" fill="none"/></g></g></g>
+<g class="ix-pane" transform="translate(141 91)">
+ <path stroke="currentColor" opacity=".5" d="M125 0h35" stroke-width="1.3"/><circle cx="160" r="3" fill="currentColor" stroke="none"/>
+ <g class="ix-lift"><use href="#ix-sheet" y="23" transform="scale(.9 1)" filter="url(#ix-soft)" fill="#1468ad" opacity=".28" stroke="none"/>
+ <use href="#ix-thick" fill="url(#ix-edge)" stroke="#4887b2" stroke-width=".8"/>
+ <use href="#ix-sheet" fill="url(#ix-ice0)" fill-opacity=".94" stroke="#4887b2" stroke-width=".8"/>
+ <use href="#ix-sheet" fill="url(#ix-sheen)" stroke="white" stroke-opacity=".9" transform="scale(.987 .978)"/>
+ <use href="#ix-sheet" fill="none" stroke="#f7fdff" stroke-width="1.2" stroke-opacity=".65" transform="scale(.883 .838)"/>
+ <g transform="matrix(.9 .51 -.9 .51 0 0)" stroke="url(#ix-mark)" stroke-width="6.8"><path d="M-39 -29h77M-39 -10h77M-39 9h58M-39 28H6"/></g></g></g>
+</svg><figcaption><div class="ix-tier"><strong><span data-cn="行为指令">Behavioral instructions</span></strong><p><span class="ix-eg">e.g.</span>&nbsp;<span lang="en">Render live action in gray clay.</span><span lang="zh-Hans"><span>写实场景使用</span><span>灰色黏土材质。</span></span></p></div><div class="ix-tier"><strong><span data-cn="可复用工具">Reusable tools</span></strong><p><span class="ix-eg">e.g.</span>&nbsp;<span lang="en">Measure frame saturation.</span><span lang="zh-Hans"><span>测量</span><span>画面饱和度。</span></span></p></div><div class="ix-tier"><strong><span data-cn="工作流程">Workflow</span></strong><p><span class="ix-eg">e.g.</span>&nbsp;<span lang="en">Correct the color if saturation exceeds 0.07.</span><span lang="zh-Hans"><span>若饱和度</span><span>超过</span> <span>0.07，</span><span>自动校正颜色。</span></span></p></div></figcaption></figure></div></article>
+<article id="principle-3" aria-labelledby="ix-h3"><div class="ix-reading"><h3 id="ix-h3"><span lang="en"><span class="ix-num">(3) </span>Turn the production pipeline itself into an experimental tool, and encourage competing hypotheses to counter model exploration biases.</span><span lang="zh-Hans"><span class="ix-num">（3）</span><span class="ix-term">将制作过程</span><span class="ix-term">本身</span><span class="ix-term">作为</span><span class="ix-term">实验工具，</span><span class="ix-term">并鼓励</span><span class="ix-term">竞争性假设</span><span class="ix-term">以克服</span><span class="ix-term">模型</span><span class="ix-term">探索偏好</span></span></h3><div class="ix-prose"><p><span lang="en">Unlike deterministic coding tasks, the effect of a code revision on a black-box video model cannot be inferred by reading the program alone: while the impact of editing scene code on rendered frames is predictable, how that change alters the video model’s compliance and visual naturalness can only be observed through actual synthesis.</span><span lang="zh-Hans">与确定性编程任务不同，代码改动对黑盒视频模型的影响无法仅靠阅读代码推断：修改场景程序如何改变渲染画面是可以预知的，但这种变化会如何影响视频模型的遵循程度与画面自然度，只能通过实际生成观察。</span></p><p><span lang="en">The harness should therefore leverage intermediate artifacts naturally produced along the pipeline, such as scene code, rendered frames, proxy videos, and generation requests, so that the agent can diagnose failures incrementally at low cost: issues verifiable through code inspection or local rendering should be resolved before invoking the video model, and when probing the generator’s response is necessary, the agent should run controlled comparisons that vary a single visual or textual factor while holding all other conditions fixed.</span><span lang="zh-Hans">因此，底座应当充分利用制作流程中天然产生的场景源码、渲染帧、代理视频与生成请求等中间产物，让智能体能够低成本地逐层排查问题——能通过代码检查与局部渲染确认的先不调用视频模型，需要摸清生成模型响应时，再固定其余条件、仅改变单一视觉或文本因素进行受控对照。</span></p><p><span lang="en">Furthermore, different foundation models acting as the improver exhibit distinct prior preferences. In our exploration across improver models, for example, when generated videos retained the crude texture of the proxy, some models (such as GPT-6.2 Sol) tended to enrich 3D detail and material realism, whereas others (such as Claude Opus 5.5) favored stripping away color and surface cues.</span><span lang="zh-Hans">更进一步，不同大模型作为改进器时往往带有各自不同的先验偏好。例如，面对成片保留代理粗糙质感这一现象，我们发现有的模型（如 GPT-6.2 Sol）更倾向于通过增加三维细节与材质真实度来修补问题，而另一些模型（如 Claude Opus 5.5）则更倾向于剥离色彩与表面线索来做减法。</span></p><p><span lang="en">Leaving an agent to follow its own default inclinations risks premature convergence onto a single trajectory. Designing exploration mechanisms that prompt the agent to formulate opposing competing hypotheses and actively seek counter-evidence capable of falsifying its initial intuition is therefore essential for overcoming model-specific biases and improving autonomous discovery.</span><span lang="zh-Hans">若放任智能体仅沿自身惯性搜索，系统很容易过早停留在单一路径中。因此，在底座设计中有必要在探索机制上能够引导智能体提出方向相反的竞争性假设、主动寻找可能推翻初始直觉的反证，这是突破模型固有偏置、提升自主探索效率的关键。</span></p></div></div><div class="ix-art"><figure class="ix-probe ix-opt" data-choice="0" aria-label="Only the proxy color changes. The text and references stay fixed." data-label="仅改变代理视频的颜色，提示词与参考图保持不变。">
+ <div class="ix-switch" role="group" aria-label="Proxy color" data-label="代理视频颜色"><i aria-hidden="true"></i><button type="button" aria-pressed="true"><span data-cn="彩色">Color</span></button><button type="button" aria-pressed="false"><span data-cn="灰色">Gray</span></button></div>
+ <div class="ix-experiments"><div class="ix-case"><h4><span data-cn="雪山救援">Snow rescue</span></h4><div class="ix-samples"><div class="ix-sample"><div class="ix-still "><img src="insights/rescue-color-proxy.jpg" alt="" loading="lazy" decoding="async"><img src="insights/rescue-gray-proxy.jpg" alt="" loading="lazy" decoding="async"></div><div class="ix-label"><span data-cn="代理视频">Proxy</span></div></div><div class="ix-sample"><div class="ix-still "><img src="insights/rescue-color-output.jpg" alt="" loading="lazy" decoding="async"><img src="insights/rescue-gray-output.jpg" alt="" loading="lazy" decoding="async"></div><div class="ix-label"><span data-cn="成片">Output</span></div></div></div>
+   <div class="ix-value"><span class="ix-metric">AR</span><span class="ix-digits"><span>25.0</span><span>62.5</span></span><span class="ix-change"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>+37.5</span></div></div><div class="ix-case"><h4><span data-cn="赛璐璐动画">Cel animation</span></h4><div class="ix-samples"><div class="ix-sample"><div class="ix-still "><img src="insights/steps-color-proxy.jpg" alt="" loading="lazy" decoding="async"><img src="insights/steps-gray-proxy.jpg" alt="" loading="lazy" decoding="async"></div><div class="ix-label"><span data-cn="代理视频">Proxy</span></div></div><div class="ix-sample"><div class="ix-still "><img src="insights/steps-color-output.jpg" alt="" loading="lazy" decoding="async"><img src="insights/steps-gray-output.jpg" alt="" loading="lazy" decoding="async"></div><div class="ix-label"><span data-cn="成片">Output</span></div></div></div>
+   <div class="ix-value"><span class="ix-metric">AR</span><span class="ix-digits"><span>50.0</span><span>25.0</span></span><span class="ix-change"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>−25.0</span></div></div></div>
+ <figcaption class="ix-label"><span data-cn="AR 衡量外观实现度。">AR measures appearance realization.</span></figcaption>
+ <span class="ix-sr" aria-live="polite"></span></figure></div></article>
+<article id="principle-4" aria-labelledby="ix-h4"><div class="ix-reading"><h3 id="ix-h4"><span lang="en"><span class="ix-num">(4) </span>Design the judge and diagnostic system as an implicit optimization objective that balances core targets, evaluation completeness, and selection robustness.</span><span lang="zh-Hans"><span class="ix-num">（4）</span><span class="ix-term">将裁判</span><span class="ix-term">与诊断体系</span><span class="ix-term">作为</span><span class="ix-term">隐式</span><span class="ix-term">优化目标</span><span class="ix-term">来设计，</span><span class="ix-term">兼顾</span><span class="ix-term">核心目标、</span><span class="ix-term">评估完备性</span><span class="ix-term">与选优稳健性</span></span></h3><div class="ix-prose"><p><span lang="en">In reinforcement learning, missing dimensions or distorted scales in a reward function induce reward hacking; in language-driven recursive self-improvement, evaluation metrics and diagnostic feedback similarly act as an implicit optimization objective guiding program revisions, where blind spots or skews can drive an agent toward degraded strategies through seemingly plausible reasoning.</span><span lang="zh-Hans">在强化学习中，奖励函数的维度缺失或尺度失真会诱发策略钻空子，即奖励黑客（reward hacking）；在语言驱动的递归自改进中，评价指标与诊断反馈同样构成引导程序改写的隐式优化目标，任何盲区或偏斜都可能驱使智能体以看似合理的推理走向策略退化。</span></p><p><span lang="en">While designing accurate metrics around primary targets (such as task and control compliance) is essential, the completeness of the evaluation dimensions is equally important.</span><span lang="zh-Hans">因此，围绕核心关注点（如任务与控制遵循度）设计精准指标固然必要，但评估维度的完备性同样重要：</span></p><p><span lang="en">If evaluation verifies only explicit requirement checklists without accounting for physical plausibility, the agent may exploit physically implausible geometric shortcuts to obtain nominal gains; if diagnostics emphasize the visual costs of a proxy without symmetrically reflecting its control benefits, or report attribution only in relative proportions rather than actual score impact, the agent can be misled into discarding proxies or pursuing unproductive directions; and in cross-task selection, because video synthesis variance is often comparable in magnitude to single-round improvements, overly strict or overly permissive acceptance rules can alike distort the evolutionary trajectory.</span><span lang="zh-Hans">若评价只核对显式清单而缺乏物理合理性约束，智能体可能借违背物理常识的几何捷径换取字面高分；若诊断只放大代理的外观代价而未对称反映其控制收益，或仅以相对占比而非实际改善幅度汇报归因，就容易诱导智能体弃用代理或误判有效方向；而在跨任务选优中，由于视频生成方差常与单轮增幅同量级，过严或过松的规则同样会扭曲演化路径。</span></p><p><span lang="en">Consequently, judges and diagnostic feedback must go beyond post-hoc scoring: they should compare proxy and generated videos to faithfully capture both the costs and benefits of production decisions, and balance safeguards against regression with room for incremental progress during cross-task program selection.</span><span lang="zh-Hans">由此，裁判与反馈不应仅作事后打分工具，而应通过代理—成片对照如实反映决策的代价与收益，并在独立评测中平衡防退化底线与渐进演进空间。</span></p><p><span lang="en">Although truly comprehensive coverage at the level of automated metrics is extremely difficult, if not impossible, to achieve, continually developing judges that are more accurate, broader in coverage, and better aligned with human preferences remains an essential long-term research direction for self-evolving code-video agents.</span><span lang="zh-Hans">尽管在自动指标层面做到真正意义上的“完备”极其困难甚至难以实现，持续探索更准确、覆盖更全面、并与人类偏好更加对齐的裁判体系，仍是代码视频智能体自演化中至关重要且值得长期发展的方向。</span></p></div></div><div class="ix-art"><figure class="ix-judge" data-focus="0" aria-label="CVRSI-Bench scoring weights" data-label="CVRSI-Bench 评分权重">
+ <div class="ix-wheel"><svg viewBox="0 0 320 320" aria-hidden="true"><path class="ix-arc" data-sector="0" d="M165.067 28.097A132 132 0 0 1 165.067 291.903" /><path class="ix-arc" data-sector="1" d="M154.933 291.903A132 132 0 0 1 36.119 205.579" /><path class="ix-arc" data-sector="2" d="M32.987 195.941A132 132 0 0 1 78.370 56.267" /><path class="ix-arc" data-sector="3" d="M86.569 50.310A132 132 0 0 1 154.933 28.097" /></svg><div class="ix-center"><b>TC</b><span>50%</span></div><div class="ix-center"><b>MF</b><span>20%</span></div><div class="ix-center"><b>AR</b><span>20%</span></div><div class="ix-center"><b>VQ</b><span>10%</span></div></div>
+ <figcaption><div class="ix-label"><span data-cn="CVRSI-Bench 评分权重">CVRSI-Bench weights</span></div><div class="ix-choices"><button type="button" aria-pressed="true" data-sector="0"><i></i><span data-cn="任务与控制遵循度">Task and control compliance</span><b>50%</b></button><button type="button" aria-pressed="false" data-sector="1"><i></i><span data-cn="运动保真度">Motion fidelity</span><b>20%</b></button><button type="button" aria-pressed="false" data-sector="2"><i></i><span data-cn="外观实现度">Appearance realization</span><b>20%</b></button><button type="button" aria-pressed="false" data-sector="3"><i></i><span data-cn="视觉质量">Visual quality</span><b>10%</b></button></div></figcaption>
+ <div class="ix-explain" aria-live="polite"><p><span data-cn="动作、时序和运镜是否符合题目要求，画面是否符合物理规律。">Measures how closely events, timing and camera moves follow the prompt, as well as physical plausibility.</span></p><p><span data-cn="运动是否自然，接触与支撑关系是否可信。">Assesses natural movement, including contact between subjects and support from surfaces.</span></p><p><span data-cn="主体和场景的外观是否符合参考图，并在镜头之间保持一致。">Measures how consistently subjects and settings match their references across shots.</span></p><p><span data-cn="画面是否清晰、结构完整，连续帧之间是否稳定。">Assesses visual clarity, structural integrity and stability over time.</span></p></div></figure></div></article>
+</div>
+ <div class="ix-bottom"><div class="ix-dock"><div class="ix-nav glass" role="group" aria-label="Design principles" data-label="设计原则"><i aria-hidden="true"></i><button type="button" aria-controls="principle-1" aria-current="step"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5 16 6.5a4 4 0 1 1 5.5 5.7l-4 4a4 4 0 0 1-5.7 0L9 13.5M10 15.5l-2 2a4 4 0 0 1-5.5-5.7l4-4a4 4 0 0 1 5.7 0l2.8 2.7"/></svg><span data-cn="协同演化">Co-evolution</span></button><button type="button" aria-controls="principle-2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-cn="多层次">Levels</span></button><button type="button" aria-controls="principle-3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-4c0-5-7-5-7-10V3m7 14c0-5 7-5 7-10V3M2 6l3-3 3 3m8 0 3-3 3 3"/></svg><span data-cn="竞争假设">Hypotheses</span></button><button type="button" aria-controls="principle-4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9.5 9.5 0 0 0-8-8Z"/></svg><span data-cn="多维评判">Evaluation</span></button></div>
+ <button type="button" class="ix-book glass" aria-haspopup="dialog" aria-controls="ix-intro" aria-label="Read the section introduction" data-label="阅读本节引言"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6C8.5 3.6 5.4 3.6 2 5v14c3.4-1.4 6.5-1.4 10 1 3.5-2.4 6.6-2.4 10-1V5c-3.4-1.4-6.5-1.4-10 1ZM12 6v14"/></svg></button></div></div>
+ <dialog id="ix-intro" aria-labelledby="ix-book-title"><div class="ix-intro-head"><h3 id="ix-book-title"><span data-cn="面向代码视频智能体递归自改进的设计原则">Design Principles for Code-Video Agent RSI</span></h3><button type="button" autofocus aria-label="Close" data-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="ix-prose"><p><span lang="en">The experiments above demonstrate how Reelvolve evolves production strategies under a given rendering environment and video foundation models. Looking beyond this particular instantiation, as underlying large language models and video generators continue to advance, concrete production strategies learned for a single backbone are likely to shift accordingly.</span><span lang="zh-Hans">前文在特定渲染环境与视频基础模型下验证了 Reelvolve 的演化效果。如果跳出具体实现来看，随着底层大语言模型与视频生成器的持续演进，针对某一基座演化出的具体制作策略往往会随之变化，更具长期迁移价值的，是支撑智能体持续探索并改写程序的外层自改进底座（harness）设计。</span></p><p><span lang="en">What transfers more durably across systems is the design of the outer self-improvement harness that supports continual exploration and program revision. Drawing on our experience in building and evolving Reelvolve, we summarize four design principles for recursive self-improvement in code-video agents across cross-stage coupling, the evolution space, empirical exploration, and evaluation feedback.</span><span lang="zh-Hans">结合构建与演化 Reelvolve 过程中的实践，下文从跨阶段耦合、演化空间、实验探索与评价反馈四个方面，总结面向代码视频智能体递归自改进的设计原则。</span></p></div></dialog></section>
+</main>
+</body>
+</html>
